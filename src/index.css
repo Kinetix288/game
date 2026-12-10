@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "flag-icons/css/flag-icons.min.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  /* Light Cartographic Paper Atlas */
+  --bg-canvas: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #F8FAFC;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent: #0284C7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-contrast: #FFFFFF;
+
+  --map-ocean: #E6EEF6;
+  --map-land: #FFFFFF;
+  --map-land-inactive: #D8E2EE;
+  --map-land-hover: #E0F2FE;
+  --map-stroke: #94A3B8;
+  --map-stroke-inactive: #CBD5E1;
+  --map-pin-idle: #475569;
+  --map-pin-stroke: #FFFFFF;
+  --backdrop-land: rgba(15, 23, 42, 0.055);
+  --backdrop-stroke: rgba(15, 23, 42, 0.11);
+  --backdrop-grid: rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  /* Deep Slate Dark Atlas (Default) */
+  --bg-canvas: #0B0F17;
+  --bg-surface: #131A26;
+  --bg-surface-elevated: #192232;
+  --border-subtle: #1F2937;
+  --border-strong: #2E3B4E;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-contrast: #0B0F17;
+
+  --map-ocean: #0B0F17;
+  --map-land: #1B2434;
+  --map-land-inactive: #111824;
+  --map-land-hover: #293852;
+  --map-stroke: #2C3A50;
+  --map-stroke-inactive: #1C2536;
+  --map-pin-idle: #64748B;
+  --map-pin-stroke: #0B0F17;
+  --backdrop-land: rgba(148, 163, 184, 0.06);
+  --backdrop-stroke: rgba(148, 163, 184, 0.13);
+  --backdrop-grid: rgba(148, 163, 184, 0.055);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rosePulse {
+  0%, 100% {
+    fill: #EF4444;
+    fill-opacity: 0.95;
+    stroke: #FCA5A5;
+  }
+  50% {
+    fill: #991B1B;
+    fill-opacity: 0.55;
+    stroke: #EF4444;
+  }
+}
+
+@keyframes roseRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes subtleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.map-target-pulse {
+  animation: rosePulse 0.95s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.map-pin-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: roseRingPulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-shake {
+  animation: subtleShake 0.22s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-target-pulse,
+  .map-pin-pulse-ring,
+  .animate-shake {
+    animation: none;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Crisp infinitely scalable SVG flag rendering via flag-icons */
+.fi {
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  display: block;
+  line-height: 1;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pinpoint",
+  "description": "Fast, minimalist dark-mode geography quiz and interactive map exploration PWA with microstate touch pins, rapid-fire flag drills, daily challenges, and 1v1 live races.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
